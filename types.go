@@ -44,8 +44,8 @@ type StampData struct {
 	Label         string
 	BatchIdHex    string
 	BatchAmount   string
-	BatchDepth    byte
-	BucketDepth   byte
+	BatchDepth    int32
+	BucketDepth   int32
 	ImmutableFlag bool
 }
 

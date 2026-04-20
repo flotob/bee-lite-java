@@ -29,7 +29,7 @@ type MobileNode interface {
 		act bool,
 		historyAddressHex string,
 		encrypt bool,
-		rLevel byte,
+		rLevel int32,
 		content []byte) (fileUploadResult *FileUploadResult, err error)
 }
 
@@ -166,11 +166,11 @@ func (m *MobileNodeImp) Upload(batchIdHex, filename, contentType string,
 	act bool,
 	historyAddressHex string,
 	encrypt bool,
-	redundancyLevel byte,
+	rLevel int32,
 	content []byte) (fileUploadResult *FileUploadResult, err error) {
 
 	historyAddress := swarm.MustParseHexAddress(historyAddressHex)
-	reference, newHistoryAddress, err := m.uploadManager.Upload(batchIdHex, filename, contentType, act, historyAddress, encrypt, redundancyLevel, content)
+	reference, newHistoryAddress, err := m.uploadManager.Upload(batchIdHex, filename, contentType, act, historyAddress, encrypt, rLevel, content)
 	if err != nil {
 		return nil, err
 	}
