@@ -1,5 +1,11 @@
 # bee-lite-java
 
+> **About this fork.** This is a fork of [`Solar-Punk-Ltd/bee-lite-java`](https://github.com/Solar-Punk-Ltd/bee-lite-java) that adds an **iOS build target** on the `ios-build-target` branch. Running `make build-ios` produces a `Mobile.xcframework` (via `gomobile bind -target=ios,iossimulator`) suitable for embedding in a Swift Package or Xcode app target. Used by [`flotob/swarm-mobile-ios`](https://github.com/flotob/swarm-mobile-ios) (Freedom Browser).
+>
+> Upstream's `main` is the reference Android build. All iOS-specific work lives on `ios-build-target`. Small source-level adjustments were required for gomobile's Obj-C backend (scalar `uint8` → `int32`, Obj-C selector parameter-name unification); see commit `bad45ae` and the architecture doc in the consumer repo for rationale.
+
+---
+
 [![Go Reference](https://pkg.go.dev/badge/github.com/Solar-Punk-Ltd/bee-lite-java.svg)](https://pkg.go.dev/github.com/Solar-Punk-Ltd/bee-lite-java)
 
 This repository wraps [bee-lite](https://github.com/Solar-Punk-Ltd/bee-lite) functionality and
